@@ -1,6 +1,6 @@
 import React,{useEffect,useState} from 'react'
 import {Plus, Search, Check, Pencil, Trash2, Download, Archive, Send, ImagePlus, ChevronRight, FileText, CalendarDays, ArrowUpRight} from 'lucide-react'
-import {Dialog,base,site,profile} from './ui'
+import {Dialog,base,site,profile,refreshAdminToken} from './ui'
 import {sections,icons,iconNames,byKind,photos,cover,categories,mediaUrl,today,dateText,match,news} from './content'
 
 function Overview(){
@@ -26,6 +26,22 @@ function Overview(){
 }
 function Badge({item}){
   return <small className={'badge '+(item.published?'visible':'')}>{item.published?'Terbit':'Draf'}</small>
+}
+
+async function sendContent(data) {
+  const headers = { 'X-Requested-With': 'XMLHttpRequest', Accept: 'application/json' }
+  const [tokenName] = site.csrf
+  const post = () => fetch(base + 'admin/konten', { method: 'POST', body: data, headers })
+  data.set(tokenName, site.csrf[1])
+  const response = await post()
+  if (response.status !== 403) return response
+
+  // Another tab may have regenerated the token. Only retry a rejected request.
+  const refresh = await refreshAdminToken()
+  if (!refresh.ok) return refresh
+
+  data.set(tokenName, site.csrf[1])
+  return post()
 }
 
 function Upload({item}){
@@ -111,10 +127,9 @@ export default function Cms({kind,selected}){
     }
     data.set('fileCount',String(files.length))
     setBusy(true);show('')
-    const [key,hash]=site.csrf
-    Object.entries({kind,id:row.id||0,revision:row.revision||0,action,[key]:hash}).forEach(([name,value])=>data.set(name,value))
+    Object.entries({kind,id:row.id||0,revision:row.revision||0,action}).forEach(([name,value])=>data.set(name,value))
     try{
-      const response=await fetch(base+'admin/konten',{method:'POST',body:data,headers:{'X-Requested-With':'XMLHttpRequest','Accept':'application/json'}})
+      const response=await sendContent(data)
       if(response.status===403||response.status===401)throw Error('Sesi tidak valid. Muat ulang halaman dan masuk kembali.')
       if(response.status===413)throw Error('Ukuran unggahan melebihi batas server.')
       const result=await response.json()

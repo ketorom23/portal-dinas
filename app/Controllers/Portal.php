@@ -95,6 +95,16 @@ class Portal extends BaseController
             ->setBody($file['bytes']);
     }
 
+    public function contentToken()
+    {
+        $response = $this->response->noCache();
+        if (! $this->authorized()) {
+            return $response->setStatusCode(401)->setJSON(['error' => 'Sesi berakhir. Masuk kembali.']);
+        }
+
+        return $response->setJSON(['csrf' => csrf_hash()]);
+    }
+
     public function content()
     {
         if (!$this->authorized()) {

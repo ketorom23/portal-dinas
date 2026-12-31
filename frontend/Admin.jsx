@@ -1,12 +1,45 @@
 import React, {useState,useEffect,useRef} from 'react'
 import {LogOut, Eye, EyeOff, Check, PanelsTopLeft, ArrowUpRight, Building2, Monitor, Smartphone, LockKeyhole, Save} from 'lucide-react'
-import {Brand, Dialog, site, base, theme, profile} from './ui'
+import {Brand, Dialog, site, base, theme, profile, refreshAdminToken} from './ui'
 import Cms from './Cms'
 import {sections,themes} from './content'
 
 function Post({action='simpan',children,...attrs}) {
-  return <form action={base+'admin/'+action} method="post" {...attrs}>
-    <input type="hidden" name={site.csrf[0]} value={site.csrf[1]}/>{children}
+  const phase = useRef('idle')
+  const field = useRef()
+  const [error, setError] = useState('')
+
+  async function submit(event) {
+    if (site.mode !== 'admin' || phase.current === 'ready') return
+    event.preventDefault()
+    if (phase.current === 'refreshing') return
+
+    const form = event.currentTarget
+    const submitter = event.nativeEvent.submitter
+    phase.current = 'refreshing'
+    setError('')
+    try {
+      const response = await refreshAdminToken()
+      if (response.status === 401) {
+        location.assign(base + 'admin')
+        return
+      }
+      if (!response.ok) throw new Error()
+      if (!form.isConnected) return
+
+      field.current.value = site.csrf[1]
+      phase.current = 'ready'
+      form.requestSubmit(submitter ?? undefined)
+    } catch {
+      setError('Formulir belum terkirim. Silakan coba lagi.')
+    } finally {
+      phase.current = 'idle'
+    }
+  }
+
+  return <form action={base+'admin/'+action} method="post" onSubmit={submit} {...attrs}>
+    <input ref={field} type="hidden" name={site.csrf[0]} defaultValue={site.csrf[1]}/>{children}
+    {error&&<p className="error" role="alert">{error}</p>}
   </form>
 }
 function Notice() {
