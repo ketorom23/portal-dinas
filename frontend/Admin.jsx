@@ -1,7 +1,8 @@
 import React, {useState,useEffect,useRef} from 'react'
 import {LogOut, Eye, EyeOff, Check, PanelsTopLeft, ArrowUpRight, Building2, Monitor, Smartphone, LockKeyhole, Save} from 'lucide-react'
 import {Brand, Dialog, site, base, theme, profile} from './ui'
-import {themes} from './content'
+import Cms from './Cms'
+import {sections,themes} from './content'
 
 function Post({action='simpan',children,...attrs}) {
   return <form action={base+'admin/'+action} method="post" {...attrs}>
@@ -78,22 +79,30 @@ function Templates() {
 }
 
 export default function Admin() {
-  const [edit,setEdit]=useState(location.hash==='#profil')
+  const [hash,setHash]=useState(location.hash)
   useEffect(()=>{
-    const sync=()=>setEdit(location.hash==='#profil')
+    const sync=()=>setHash(location.hash)
     window.addEventListener('hashchange',sync)
     return ()=>window.removeEventListener('hashchange',sync)
   },[])
   if(site.mode==='login')return <Login/>
+  const [tab,selected]=hash.slice(1).split('/')
+  const kind=Object.hasOwn(sections,tab)?tab:'ringkasan'
   return <div className="dashboard">
-    <aside><Brand/><div className="tabs">
-      <a className={!edit?'current':''} href="#template"><PanelsTopLeft/>Template</a>
-      <a className={edit?'current':''} href="#profil"><Building2/>Profil dinas</a>
+    <aside><Brand/><select className="compactTabs" aria-label="Menu dashboard" value={kind} onChange={e=>location.hash=e.target.value}>
+      {Object.entries(sections).map(([id,[name]])=><option key={id} value={id}>{name}</option>)}
+    </select><div className="tabs">
+      {Object.entries(sections).map(([id,[name,Icon]])=>
+        <a key={id} className={kind===id?'current':''} href={'#'+id}><Icon/>{name}</a>)}
     </div><Post action="logout"><button><LogOut/> Keluar</button></Post></aside>
-    <main><div className="row"><strong>Dashboard admin</strong><a href={base} target="_blank" rel="noreferrer">Lihat situs <ArrowUpRight/></a></div>
-      <h1>{edit?'Profil dinas':'Template website'}</h1>
-      <p>{edit?'Perbarui identitas dan kontak yang tampil di seluruh template.':'Pratinjau setiap desain. Template yang diterapkan langsung tampil untuk semua pengunjung.'}</p>
-      <Notice/>{edit?<Profile/>:<Templates/>}
+    <main>
+      <div className="row"><strong>Dashboard admin</strong><a href={base} target="_blank" rel="noreferrer">Lihat situs <ArrowUpRight/></a></div>
+      <Notice/>
+      <div key={kind} className="appear">
+        {kind==='profil'?<><h1>Profil dinas</h1><p>Identitas dan kontak untuk seluruh template.</p><Profile/></>:
+          kind==='template'?<><h1>Template website</h1><p>Pratinjau desain sebelum menerapkannya untuk semua pengunjung.</p><Templates/></>:
+          <Cms kind={kind} selected={selected}/>}
+      </div>
     </main>
   </div>
 }

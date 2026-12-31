@@ -6,19 +6,33 @@ export const themes = [
   { id: 'warta', name: 'Warta', description: 'Berita utama dan informasi terkini di depan.', palette: ['#762524','#c25936','#e3ba76'] }
 ]
 
-export const services = [
-  [FileSearch, 'Informasi Publik', 'PPID', 'Ajukan permintaan dokumen atau informasi publik melalui PPID.', 'Jelaskan informasi yang dibutuhkan, tujuan penggunaan, serta cara Anda ingin menerima jawaban.'],
-  [MessagesSquare, 'Pengaduan', 'Aspirasi warga', 'Sampaikan keluhan atau usulan terkait pelayanan pemerintah daerah.', 'Sebutkan lokasi, waktu kejadian, dan uraian masalah. Hindari menyertakan data pribadi pihak lain.'],
-  [ChartNoAxesCombined, 'Satu Data', 'Statistik daerah', 'Minta data sektoral untuk perencanaan, penelitian, atau kegiatan masyarakat.', 'Tuliskan nama indikator, wilayah, periode, serta format data yang dibutuhkan.'],
-  [AtSign, 'Email Dinas', 'Untuk aparatur', 'Ajukan akun surel instansi atau minta bantuan pemulihan akses.', 'Sebutkan unit kerja dan kontak penanggung jawab. Jangan kirim kata sandi atau kode verifikasi.'],
-  [RadioTower, 'Akses Internet', 'Jaringan publik', 'Laporkan gangguan atau usulkan titik akses internet untuk fasilitas umum.', 'Cantumkan nama fasilitas, alamat, dan kondisi jaringan saat ini.'],
-  [ShieldCheck, 'Keamanan Siber', 'Insiden digital', 'Laporkan indikasi penipuan atau penyalahgunaan akun layanan daerah.', 'Sampaikan kronologi singkat dan waktu kejadian tanpa mengirim informasi rahasia.'],
-  [Building2, 'Kunjungan Dinas', 'Agenda', 'Atur kunjungan belajar atau koordinasi dengan dinas.', 'Tulis nama lembaga, tujuan, jumlah peserta, dan usulan waktu kunjungan.'],
-  [MonitorSmartphone, 'Literasi Digital', 'Pelatihan', 'Usulkan kegiatan literasi digital untuk sekolah atau komunitas.', 'Cantumkan topik, perkiraan jumlah peserta, lokasi, dan pilihan tanggal.']
-].map(([icon,title,tag,body,steps],i)=>({icon,title,tag,body,steps,color:i%6}))
 
-export const news = [
-  {title:'Pendampingan layanan digital kini hadir di kantor kecamatan',tag:'Pelayanan',date:'18 Juni 2026',image:'layanan.png',body:'Warga yang membutuhkan bantuan untuk mengakses layanan digital dapat berkonsultasi dengan petugas di kantor kecamatan. Petugas akan mendampingi warga mencari informasi publik, menyiapkan permohonan, dan menggunakan kanal pengaduan.',more:'Bawa perangkat yang biasa digunakan untuk mengakses layanan. Selama pendampingan, masukkan kata sandi dan kode verifikasi secara mandiri.'},
-  {title:'Relawan dan warga tanam pohon di ruang terbuka hijau',tag:'Kegiatan',date:'14 Juni 2026',image:'warga.png',body:'Warga bersama relawan menanam bibit pohon di taman kota. Kegiatan ini juga menjadi kesempatan untuk mengenalkan kanal pelaporan kondisi fasilitas umum.',more:'Warga dapat mengirimkan informasi lokasi tanaman yang perlu dirawat melalui layanan pengaduan.'},
-  {title:'Jadwal konsultasi informasi publik di kantor dinas',tag:'Pengumuman',date:'10 Juni 2026',image:'kantor.png',body:'Meja layanan informasi menerima konsultasi pada hari kerja. Petugas siap membantu mengidentifikasi jenis dokumen dan unit yang mengelola informasi.',more:'Untuk mengatur jadwal kunjungan, hubungi petugas melalui telepon atau surel dinas.'}
-]
+import {Newspaper, Tags, CalendarDays, Images, Megaphone, PanelsTopLeft, Building, Files, CircleHelp, LayoutDashboard, Grid2X2} from 'lucide-react'
+import {site,base} from './ui'
+
+export const icons={FileSearch,MessagesSquare,ChartNoAxesCombined,AtSign,RadioTower,ShieldCheck,Building2,MonitorSmartphone}
+export const iconNames=['Informasi','Percakapan','Statistik','Email','Jaringan','Keamanan','Kantor','Digital']
+export const sections={
+  ringkasan:['Ringkasan',LayoutDashboard],berita:['Berita',Newspaper],kategori:['Kategori berita',Tags],
+  kegiatan:['Kegiatan',CalendarDays],galeri:['Galeri',Images],pengumuman:['Pengumuman',Megaphone],
+  layanan:['Layanan',Grid2X2],dokumen:['Dokumen',Files],faq:['Tanya jawab',CircleHelp],
+  profil:['Profil dinas',Building],template:['Template',PanelsTopLeft]
+}
+export const dateText=day=>day?new Date(day+'T12:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):''
+export const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Jakarta'}).format(new Date())
+export const mediaUrl=id=>base+'media/'+id
+export function photos(item){
+  return [...(item.cover?[base+item.cover]:[]),...item.media.map(mediaUrl)]
+}
+export const cover=item=>photos(item)[0]||base+'kantor.png'
+export const byKind=kind=>site.items.filter(i=>i.kind===kind)
+export const categories=byKind('kategori').sort((a,b)=>a.title.localeCompare(b.title))
+export const news=byKind('berita')
+export const services=byKind('layanan').reverse()
+export const agenda=byKind('kegiatan').sort((a,b)=>{
+  const past=a.day<today(), other=b.day<today()
+  return past!==other?Number(past)-Number(other):(past?-1:1)*(a.day+a.hour).localeCompare(b.day+b.hour)
+})
+export const collection=kind=>kind==='layanan'?services:kind==='kegiatan'?agenda:byKind(kind)
+export const searchable=site.items.filter(i=>i.kind!=='kategori')
+export const match=(item,q)=>[item.title,item.body,item.categoryName,item.tag,item.place,sections[item.kind][0]].join(' ').toLowerCase().includes(q.trim().toLowerCase())

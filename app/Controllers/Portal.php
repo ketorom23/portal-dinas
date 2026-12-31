@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Libraries\PortalStore;
+use App\Libraries\Publications;
 use CodeIgniter\Exceptions\PageNotFoundException;
 
 class Portal extends BaseController
@@ -16,9 +17,17 @@ class Portal extends BaseController
     private function page(string $mode, ?string $preview = null)
     {
         $data = (new PortalStore())->site();
+        $data['items'] = $mode === 'login' ? [] : (new Publications())->all($mode === 'admin');
         $data['mode'] = $mode;
         $data['theme'] = $preview ?? $data['theme'];
         $data['base'] = rtrim(base_url(), '/') . '/';
+        if ($mode === 'admin') {
+            $data['uploadLimits'] = [
+                'post' => ini_parse_quantity(ini_get('post_max_size')),
+                'file' => min(2097152, ini_parse_quantity(ini_get('upload_max_filesize'))),
+                'count' => (int) ini_get('max_file_uploads'),
+            ];
+        }
         if (in_array($mode, ['admin', 'login'], true)) {
             $data['csrf'] = [csrf_token(), csrf_hash()];
             $data['notice'] = session()->getFlashdata('notice');
@@ -70,6 +79,34 @@ class Portal extends BaseController
     {
         session()->destroy();
         return redirect()->to('admin');
+    }
+
+    public function media(string $id)
+    {
+        $file = (new Publications())->media((int)$id, $this->authorized());
+        if (!$file) throw PageNotFoundException::forPageNotFound();
+        session()->close();
+        if ($file['mime']==='application/pdf') {
+            $this->response->setHeader('Content-Disposition','attachment; filename="dokumen-'.$id.'.pdf"');
+        }
+        return $this->response->noCache()
+            ->setHeader('X-Content-Type-Options','nosniff')
+            ->setHeader('Content-Type',$file['mime'])
+            ->setBody($file['bytes']);
+    }
+
+    public function content()
+    {
+        if (!$this->authorized()) {
+            return $this->response->setStatusCode(401)->setJSON(['error'=>'Sesi berakhir. Masuk kembali.']);
+        }
+        try {
+            $files = $this->request->getFileMultiple('files') ?? [];
+            (new Publications())->change($this->request->getPost(), $files);
+            return $this->response->setJSON(['ok'=>true]);
+        } catch (\DomainException $e) {
+            return $this->response->setStatusCode(422)->setJSON(['error'=>$e->getMessage(), 'csrf'=>csrf_hash()]);
+        }
     }
 
     public function save()

@@ -1,0 +1,154 @@
+[
+  {
+    "kind": "kategori",
+    "title": "Pelayanan"
+  },
+  {
+    "kind": "kategori",
+    "title": "Kegiatan"
+  },
+  {
+    "kind": "kategori",
+    "title": "Pemerintahan"
+  },
+  {
+    "kind": "berita",
+    "title": "Pendampingan layanan digital kini hadir di kantor kecamatan",
+    "category": 1,
+    "day": "2026-06-18",
+    "cover": "layanan.png",
+    "body": "Warga yang membutuhkan bantuan untuk mengakses layanan digital dapat berkonsultasi dengan petugas di kantor kecamatan. Petugas akan mendampingi warga mencari informasi publik, menyiapkan permohonan, dan menggunakan kanal pengaduan.\n\nBawa perangkat yang biasa digunakan untuk mengakses layanan. Selama pendampingan, masukkan kata sandi dan kode verifikasi secara mandiri."
+  },
+  {
+    "kind": "berita",
+    "title": "Relawan dan warga tanam pohon di ruang terbuka hijau",
+    "category": 2,
+    "day": "2026-06-14",
+    "cover": "warga.png",
+    "body": "Warga bersama relawan menanam bibit pohon di taman kota. Kegiatan ini juga menjadi kesempatan untuk mengenalkan kanal pelaporan kondisi fasilitas umum.\n\nWarga dapat mengirimkan informasi lokasi tanaman yang perlu dirawat melalui layanan pengaduan."
+  },
+  {
+    "kind": "pengumuman",
+    "title": "Jadwal konsultasi informasi publik di kantor dinas",
+    "category": null,
+    "day": "2026-06-10",
+    "cover": "kantor.png",
+    "body": "Meja layanan informasi menerima konsultasi pada hari kerja. Petugas siap membantu mengidentifikasi jenis dokumen dan unit yang mengelola informasi.\n\nUntuk mengatur jadwal kunjungan, hubungi petugas melalui telepon atau surel dinas."
+  },
+  {
+    "kind": "berita",
+    "title": "Dinas membuka ruang konsultasi data daerah",
+    "category": 3,
+    "day": "2026-06-08",
+    "body": "Masyarakat dapat berkonsultasi mengenai ketersediaan data daerah dengan tim Satu Data. Siapkan nama indikator dan tahun data sebelum datang.",
+    "cover": "kantor.png"
+  },
+  {
+    "kind": "layanan",
+    "icon": "FileSearch",
+    "title": "Informasi Publik",
+    "tag": "PPID",
+    "body": "Ajukan permintaan dokumen atau informasi publik melalui PPID.",
+    "steps": "Jelaskan informasi yang dibutuhkan, tujuan penggunaan, serta cara Anda ingin menerima jawaban."
+  },
+  {
+    "kind": "layanan",
+    "icon": "MessagesSquare",
+    "title": "Pengaduan",
+    "tag": "Aspirasi warga",
+    "body": "Sampaikan keluhan atau usulan terkait pelayanan pemerintah daerah.",
+    "steps": "Sebutkan lokasi, waktu kejadian, dan uraian masalah. Hindari menyertakan data pribadi pihak lain."
+  },
+  {
+    "kind": "layanan",
+    "icon": "ChartNoAxesCombined",
+    "title": "Satu Data",
+    "tag": "Statistik daerah",
+    "body": "Minta data sektoral untuk perencanaan, penelitian, atau kegiatan masyarakat.",
+    "steps": "Tuliskan nama indikator, wilayah, periode, serta format data yang dibutuhkan."
+  },
+  {
+    "kind": "layanan",
+    "icon": "AtSign",
+    "title": "Email Dinas",
+    "tag": "Untuk aparatur",
+    "body": "Ajukan akun surel instansi atau minta bantuan pemulihan akses.",
+    "steps": "Sebutkan unit kerja dan kontak penanggung jawab. Jangan kirim kata sandi atau kode verifikasi."
+  },
+  {
+    "kind": "layanan",
+    "icon": "RadioTower",
+    "title": "Akses Internet",
+    "tag": "Jaringan publik",
+    "body": "Laporkan gangguan atau usulkan titik akses internet untuk fasilitas umum.",
+    "steps": "Cantumkan nama fasilitas, alamat, dan kondisi jaringan saat ini."
+  },
+  {
+    "kind": "layanan",
+    "icon": "ShieldCheck",
+    "title": "Keamanan Siber",
+    "tag": "Insiden digital",
+    "body": "Laporkan indikasi penipuan atau penyalahgunaan akun layanan daerah.",
+    "steps": "Sampaikan kronologi singkat dan waktu kejadian tanpa mengirim informasi rahasia."
+  },
+  {
+    "kind": "layanan",
+    "icon": "Building2",
+    "title": "Kunjungan Dinas",
+    "tag": "Agenda",
+    "body": "Atur kunjungan belajar atau koordinasi dengan dinas.",
+    "steps": "Tulis nama lembaga, tujuan, jumlah peserta, dan usulan waktu kunjungan."
+  },
+  {
+    "kind": "layanan",
+    "icon": "MonitorSmartphone",
+    "title": "Literasi Digital",
+    "tag": "Pelatihan",
+    "body": "Usulkan kegiatan literasi digital untuk sekolah atau komunitas.",
+    "steps": "Cantumkan topik, perkiraan jumlah peserta, lokasi, dan pilihan tanggal."
+  },
+  {
+    "kind": "kegiatan",
+    "title": "Kelas aman menggunakan layanan digital",
+    "place": "Aula kecamatan",
+    "hour": "09:00",
+    "body": "Pelatihan singkat untuk mengenali pesan penipuan dan menjaga kerahasiaan akun.",
+    "offset": 7
+  },
+  {
+    "kind": "kegiatan",
+    "title": "Forum konsultasi pelayanan publik",
+    "place": "Ruang pertemuan dinas",
+    "hour": "10:00",
+    "body": "Temui tim pelayanan dan sampaikan usulan untuk memperbaiki layanan warga.",
+    "offset": 12
+  },
+  {
+    "kind": "galeri",
+    "title": "Pendampingan warga",
+    "cover": "layanan.png",
+    "day": "2026-06-18"
+  },
+  {
+    "kind": "galeri",
+    "title": "Penanaman pohon",
+    "cover": "warga.png",
+    "day": "2026-06-17"
+  },
+  {
+    "kind": "galeri",
+    "title": "Kantor dan lingkungan",
+    "cover": "kantor.png",
+    "day": "2026-06-16"
+  },
+  {
+    "kind": "faq",
+    "title": "Bagaimana cara mengajukan permintaan informasi?",
+    "body": "Buka Layanan, pilih Informasi Publik, lalu ikuti petunjuk dan kirim permintaan lewat email."
+  },
+  {
+    "kind": "faq",
+    "title": "Di mana saya dapat melihat agenda dinas?",
+    "body": "Buka menu Kegiatan untuk melihat tanggal, waktu, dan lokasi acara."
+  }
+]

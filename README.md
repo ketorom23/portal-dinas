@@ -4,7 +4,7 @@ Template situs pelayanan publik berbahasa Indonesia. CodeIgniter 4.7 menangani r
 
 ## Menjalankan proyek
 
-Gunakan PHP 8.2 atau lebih baru dengan intl, mbstring dan pdo_sqlite. Pastikan PHP dapat menulis di folder writable.
+Gunakan PHP 8.2 atau lebih baru dengan intl, mbstring, fileinfo dan pdo_sqlite. Pastikan PHP dapat menulis di folder writable.
 
 ### Mengambil proyek dari GitHub
 
@@ -56,12 +56,31 @@ Pilih **Template** di dashboard. Klik **Pratinjau** untuk melihat versi desktop 
 
 Gunakan menu **Profil dinas** untuk mengganti nama dinas, daerah, alamat kantor, email, telepon, jam layanan dan deskripsi. Identitas Sukaraya, kontak, berita dan prosedur layanan merupakan contoh fiktif. Tombol pengajuan membuka aplikasi email pengguna. Situs ini belum memiliki sistem tiket atau pelacakan permohonan.
 
-## Mengubah konten dan desain
+## Mengelola konten
 
-- `frontend/content.js` menyimpan data layanan, berita, pengumuman dan nama template. Berita ketiga digunakan sebagai pengumuman. Pertahankan setidaknya tiga berita untuk tampilan Warta.
-- `frontend/main.jsx` berisi komponen situs publik. `frontend/Admin.jsx` berisi komponen dashboard. `frontend/style.css` mengatur warna dan responsivitas.
-- `public/lambang.svg` adalah contoh logo. Ganti dengan logo dinas. Ilustrasi di folder public dijelaskan dalam ILUSTRASI.md.
-- `app/Libraries/PortalStore.php` mendefinisikan profil awal. Akun, profil yang disimpan dan template aktif berada di `writable/portal.sqlite`. Cadangkan berkas ini terpisah dari repositori.
+Buka [dashboard admin](http://localhost:8080/admin). Pada ponsel, gunakan pilihan menu di bawah identitas dinas.
+
+- **Berita**. Siapkan kategori melalui [Kategori berita](http://localhost:8080/admin#kategori). Pilih [Tulis berita](http://localhost:8080/admin#berita/baru), isi judul, kategori, tanggal, teks dan sampul opsional. Mengganti nama kategori memperbarui semua berita terkait. Untuk menghapus kategori, pindahkan seluruh berita termasuk draf terlebih dahulu.
+- **Kegiatan**. Isi tanggal, waktu setempat dan lokasi. Agenda mendatang diurutkan dari tanggal terdekat, dilanjutkan kegiatan terdahulu.
+- **Galeri**. Buat album sampai 12 foto. Pilih beberapa berkas sekaligus atau tambahkan lewat Edit. Foto pertama menjadi sampul. Pengunjung dapat memakai tombol panah atau putar otomatis.
+- **Pengumuman**, **Dokumen**, **Layanan**, dan **Tanya jawab** memiliki formulir tersendiri. Untuk dokumen, unggah satu PDF. Untuk layanan, pilih ikon dan jelaskan cara mengajukan.
+- **Simpan draf** menyimpan konten untuk admin. **Terbitkan** langsung menampilkan konten pada situs publik. Tanggal tampilan berfungsi sebagai keterangan dan urutan, bukan jadwal otomatis. Gunakan **Jadikan draf** untuk menarik konten. **Hapus** juga menghapus lampiran terkait.
+- Buka detail di halaman publik dan pilih **Salin tautan** untuk membagikan konten. Tautan berhenti menampilkan detail jika konten ditarik atau dihapus.
+
+Gambar menerima JPG, PNG dan WebP hingga 24 megapiksel. Batas per berkas 2 MB, termasuk PDF. Jika unggahan album mencapai batas PHP, simpan dalam beberapa tahap. Periksa pengaturan `upload_max_filesize`, `post_max_size` dan `max_file_uploads` di server.
+
+## Data dan pembaruan situs
+
+Saat pertama kali halaman dibuka, tabel konten dan lampiran ditambahkan otomatis ke `writable/portal.sqlite`. Data awal berasal dari `app/Database/portal-seed.json` dan hanya dimuat saat inisialisasi. Database juga memuat akun, profil, tema, foto dan PDF. Cadangkan database saat tidak ada penulisan dan pertahankan berkas lokal ini saat memperbarui kode. Jangan sertakan database dalam repositori atau arsip publik.
+
+Ketiga template memakai konten yang sama. Perubahan melalui admin muncul ketika halaman publik dimuat ulang. Animasi mengikuti pengaturan pengurangan gerak perangkat.
+
+## Mengubah desain
+
+- `frontend/main.jsx` berisi antarmuka publik. `frontend/Admin.jsx` dan `frontend/Cms.jsx` menangani dashboard serta editor.
+- `frontend/style.css` dan `frontend/portal.css` mengatur warna, animasi dan tata letak responsif.
+- `public/lambang.svg` adalah contoh logo. Ilustrasi dijelaskan di ILUSTRASI.md.
+- `app/Libraries/Publications.php` mengelola konten dan lampiran. `app/Libraries/PortalStore.php` mendefinisikan pengaturan awal.
 
 Setelah mengubah sumber React atau CSS, gunakan Node.js 22.12+ dan npm untuk membangun ulang aset.
 
