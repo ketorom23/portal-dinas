@@ -6,9 +6,28 @@ Template situs pelayanan publik berbahasa Indonesia. CodeIgniter 4.7 menangani r
 
 Gunakan PHP 8.2 atau lebih baru dengan intl, mbstring dan pdo_sqlite. Pastikan PHP dapat menulis di folder writable.
 
-Buka terminal di folder yang berisi spark. Paket ZIP sudah memuat vendor dan public/build. Untuk salinan dari Git tanpa vendor, jalankan `composer install --no-dev` terlebih dahulu.
+### Mengambil proyek dari GitHub
 
-Untuk instalasi baru dari ZIP atau Git, buat akun lokal sekali.
+Jika menggunakan Git, buka terminal dan jalankan perintah berikut.
+
+```sh
+git clone https://github.com/ketorom23/portal-dinas.git
+cd portal-dinas
+```
+
+Jika menggunakan **Code → Download ZIP**, ekstrak arsip dan buka terminal di folder yang berisi `spark` dan `composer.json`.
+
+Baik hasil kloning maupun ZIP dari GitHub memerlukan instalasi dependensi PHP dengan Composer.
+
+```sh
+composer install --no-dev
+```
+
+Jika menggunakan paket distribusi yang sudah menyertakan `vendor/autoload.php`, lewati instalasi Composer. Aset React siap pakai ada di `public/build`. Node.js hanya diperlukan untuk membangun ulang aset setelah mengubah kode antarmuka.
+
+### Membuat admin dan menjalankan server
+
+Pada instalasi baru, buat akun admin lokal satu kali.
 
 ```sh
 php spark portal:admin
